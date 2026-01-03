@@ -1,0 +1,116 @@
+/* RESET & GLOBAL */
+:root {
+  --primary: #6366f1;
+  --success: #10b981;
+  --bg-page: #f3f4f6;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* Important pour bloquer la hauteur */
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* LAYOUT PRINCIPAL */
+.app-container {
+  height: 100vh; /* Force la hauteur de l'écran */
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Empêche le scroll global sur PC */
+}
+
+header {
+  margin-bottom: 15px; /* Marge réduite */
+  text-align: center;
+  flex-shrink: 0; /* Le header ne doit pas s'écraser */
+}
+
+header h1 {
+  font-weight: 800;
+  font-size: 1.5rem; /* Un peu plus petit */
+  margin: 0;
+  background: -webkit-linear-gradient(45deg, #4f46e5, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p { margin: 5px 0 0 0; font-size: 0.9rem; }
+
+/* GRILLE DASHBOARD */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr; /* Sidebar un peu plus fine */
+  gap: 20px;
+  flex: 1; /* Prend tout l'espace restant en hauteur ! */
+  min-height: 0; /* Astuce CSS cruciale pour le scroll interne */
+}
+
+/* COLONNE DE GAUCHE */
+.controls-panel {
+  overflow-y: auto; /* Scroll uniquement dans la barre si besoin */
+}
+
+/* COLONNE DE DROITE */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0; /* Permet aux enfants de rétrécir */
+}
+
+/* CARTE GÉNÉRIQUE */
+.card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.controls-title { font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.input-group { margin-bottom: 20px; }
+.label-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; font-weight: 500; }
+.val-highlight { color: var(--primary); font-weight: 700; }
+
+/* CUSTOM RANGE SLIDER */
+input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: var(--primary); cursor: pointer; margin-top: -6px; box-shadow: 0 2px 4px rgba(99, 102, 241, 0.4); }
+input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #e5e7eb; border-radius: 4px; }
+
+/* ZONE KPI */
+.kpi-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  flex-shrink: 0; /* Ne pas écraser les KPIs */
+}
+.kpi-box { background: #f9fafb; padding: 12px; border-radius: 12px; text-align: center; border: 1px solid #f3f4f6; }
+.kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+.kpi-value { font-size: 1.3rem; font-weight: 800; margin-top: 5px; }
+.kpi-value.green { color: var(--success); }
+.badge-multi { display: inline-block; background: #dcfce7; color: #166534; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-top: 4px; }
+
+/* LE GRAPHIQUE */
+.chart-box {
+  flex: 1; /* C'est LA clé : prend tout l'espace restant */
+  min-height: 0; /* Permet au graph de rétrécir si l'écran est petit */
+  display: flex;
+  flex-direction: column;
+}
+
+/* RESPONSIVE MOBILE (Quand on n'est plus sur PC) */
+@media (max-width: 900px) {
+  body, html, .app-container { height: auto; overflow: auto; } /* On réactive le scroll */
+  .dashboard-grid { grid-template-columns: 1fr; display: flex; flex-direction: column; }
+  .chart-box { height: 400px; /* Hauteur fixe sur mobile */ }
+  .kpi-container { grid-template-columns: 1fr; }
+}

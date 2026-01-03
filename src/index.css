@@ -1,0 +1,22 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f0f2f5; /* Un gris très clair pour le fond de page */
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  /* On enlève le text-align center et le max-width par défaut de Vite */
+  max-width: none; 
+  text-align: left;
+}
