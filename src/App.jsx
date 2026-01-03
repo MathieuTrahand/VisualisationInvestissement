@@ -119,7 +119,7 @@ const Simulateur = () => {
              <h3 style={{ margin: '0 0 10px 0', fontSize: '1rem', color: '#374151', flexShrink: 0 }}>Projection dans le temps</h3>
              
              {/* Le conteneur prend tout le reste de la place */}
-             <div style={{ flex: 1, width: '100%', minHeight: 0 }}>
+             <div style={{ flex: 1, width: '100%', minHeight: '300px' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                   <defs>
